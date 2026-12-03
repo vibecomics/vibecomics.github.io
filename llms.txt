@@ -206,7 +206,7 @@ There is exactly one intake path. Do not offer alternatives.
    many pages at a high level: what happens on each page, and roughly
    what panels each page needs. If they gave no count, propose one from
    the size of the story — using the beat count as the yardstick: one
-   page holds roughly one to five beats (section 7), so divide the
+   page holds roughly one to four beats (section 7), so divide the
    arc's beats by that range and propose a count inside it — and say
    it is your proposal. Likewise, if they
    gave no page size, propose one now — the physical size is needed in
@@ -386,16 +386,21 @@ with a short title that says what the page is.
 - Every new page starts as a single whole-page panel. Cut it into the
   layout the page needs (search the API documentation for the panel
   split and resize functions). Give each panel a short title.
-- Choose layouts that serve the beats: a large panel for an establishing
-  shot or a dramatic moment; small panels for quick action or dialogue;
-  a tall panel for a fall or a reveal; a wide one for a landscape. Vary
-  size and shape from page to page; avoid a uniform grid unless that is
-  the agreed style.
-- Avoid more than one full page-height panel on a page. One tall panel
-  reads fine for a fall or a reveal; several side by side are hard to
-  generate art for (each is an awkward, elongated crop) and hard for the
-  reader's eye to follow. If a page wants more than one dramatic moment,
-  give them mixed heights instead of stacking full-height panels.
+- Size panels by weight: a large one for an establishing shot, a reveal,
+  or another big moment; small ones for quick action or dialogue; a wide
+  one for a landscape. Keep full-page panels for the biggest moments.
+- **Layout limits** (defaults; if the human asks for another style, such
+  as a regular grid, follow the human):
+  - A page is one to three rows, stacked top to bottom.
+  - At most one row per page is split into two columns, for example a
+    two-person exchange with each person in their own column. So a page
+    has at most four panels.
+  - Vary row heights within a page and layouts between pages. Some pages
+    should have only one or two panels.
+- If a panel holds too much dialogue or action, split it in two within
+  those limits; if the page is already full, move the beat to another
+  page and tell the human if the page count changes.
+- Reading order is top to bottom; a split row reads left column first.
 - Decide the camera per panel — wide, medium, close-up, high or low
   angle — and change it between neighbouring panels. Keep screen
   direction consistent: do not flip who stands on the left without a
@@ -403,7 +408,7 @@ with a short title that says what the page is.
 - Plan where the words will go now, not later: leave calm space (sky,
   wall, floor) in some panel for bubbles, away from faces and the key
   action.
-- One page typically holds one to five story beats. If a page in your
+- One page typically holds one to four story beats. If a page in your
   map holds more, it is probably two pages.
 
 You are done planning a page when every beat in the approved map has a
@@ -828,13 +833,26 @@ _inside_ the story world, is at the end of this section.
   **shout** bubbles for yelling, screams, and loud effects, **captions**
   for narration and scene labels. These four kinds are what the project
   supports; do not invent others.
-- Keep each bubble's text short — a dozen words is a lot. Split a long
-  speech across several bubbles.
-- Add bubbles in reading order, top-left to bottom-right. Aim each
-  bubble's pointer at its speaker, and keep bubbles off faces and off
-  the key action — use the calm space you planned in section 7.
-- Make each bubble big enough that its text stays legible; the text is
-  scaled to fit the bubble, so a small bubble means small words.
+- **Text:** a dozen words per bubble is a lot. One speaker per bubble;
+  split a long speech across several. Aim for at most three bubbles in a
+  panel, covering no more than 40% of it. If the words need more, split
+  the panel (section 7).
+- **Order:** readers go top to bottom, then left to right. Put each later
+  line lower than the one before it, or at the same height and to its
+  right, and add bubbles in that order.
+- **Placement:** bubbles never overlap each other. Keep them off faces,
+  hands, key props, and the key action; use plain areas such as sky,
+  wall, or floor (section 7). Captions go at the panel's top or bottom
+  edge; speech bubbles stay near their speaker.
+- **Pointers:** always set the tail target yourself; the default just
+  points below the bubble. End it close to the speaker, unmistakably
+  theirs, without covering any face.
+- **Size:** there is no font-size setting. Text scales to fill the
+  bubble, so the box you choose sets how loud the line looks. For normal
+  speech, give longer lines bigger boxes and shorter lines smaller ones,
+  so the lettering looks about the same size everywhere. Box sizes are
+  percentages of the panel, so the same percentages give bigger text in a
+  bigger panel. Make text noticeably larger only for a shout.
 - Sound effects that are part of the art are not bubble text: if one is
   needed, it is a foreground layer of lettering-as-art, prompted and
   generated like any other foreground layer.
@@ -864,9 +882,9 @@ What to look at, per page:
   light; nothing floats; sizes agree across panels.
 - **Framing and flow:** panels read in the intended order; the camera
   varies; nothing important sits under a bubble.
-- **Lettering:** legible, correctly spelled, in reading order, pointers
-  aimed at the right speaker, and the lines are the ones the human
-  approved or saw in draft.
+- **Lettering:** legible, correctly spelled, and the lines are the ones
+  the human approved or saw in draft. Order, placement, pointers, and
+  text size follow section 12.
 
 Then run the project's own checks:
 
