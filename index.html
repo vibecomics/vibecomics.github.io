@@ -6,7 +6,7 @@
     <script>
       // Routes in the hash (#comic=..., #settings) belong to the app at app/. This page's own
       // anchors stay here.
-      if (location.hash.length > 1 && !/^#(how|faq|start)$/.test(location.hash)) {
+      if (location.hash.length > 1 && !/^#(samples|how|faq|start)$/.test(location.hash)) {
         location.replace('./app/' + location.hash);
       }
     </script>
@@ -72,6 +72,7 @@
         <span>VibeComics</span>
       </a>
       <div class="nav-links">
+        <a class="nav-link" href="#samples">Samples</a>
         <a class="nav-link" href="#how">How it works</a>
         <a class="nav-link" href="#faq">FAQ</a>
         <a class="btn btn-yellow" href="app/">Open app</a>
@@ -152,6 +153,12 @@
           <p class="bubble say-boy">That&rsquo;s him! Now make it night.</p>
           <p class="bubble say-bot">On it. He stays just as he is.</p>
         </figure>
+      </section>
+
+      <section class="section wrap" id="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title">See comics made with VibeComics</h2>
+        <p class="lead">Read the sample books online, or download them as PDF, EPUB or CBZ.</p>
+        <p class="more"><a class="btn btn-yellow" href="samples/">Browse the samples</a></p>
       </section>
 
       <section class="section wrap" aria-labelledby="same-title">
@@ -345,6 +352,7 @@
     <footer class="footer wrap">
       <span>VibeComics</span>
       <a href="app/">Open app</a>
+      <a href="samples/">Sample comics</a>
       <a href="llms.txt">Guide for AI agents</a>
       <a href="https://github.com/vibecomics/app">GitHub</a>
       <a href="pages/privacy.html">Privacy</a>

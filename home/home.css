@@ -479,6 +479,11 @@ h2 {
   --accent: var(--blue);
 }
 
+.more {
+  margin-top: 24px;
+  text-align: center;
+}
+
 /* ---- Get started ---------------------------------------------------------- */
 
 .start {
