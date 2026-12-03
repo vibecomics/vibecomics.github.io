@@ -1,0 +1,789 @@
+/* The home page (index.html). It stands alone: no Bootstrap, nothing shared with the app. */
+:root {
+  --bg: #10131f;
+  --bg2: #181d30;
+  --ink: #14161f;
+  --paper: #fffdf7;
+  --text: #f4f2ea;
+  --muted: #bcc1d8;
+  --line: #2b3150;
+  --blue: #2f5bff;
+  --yellow: #ffd23e;
+  --pink: #f2497c;
+  --teal: #19c3a8;
+  --display: 'Bangers', 'Archivo', system-ui, sans-serif;
+  --lettering: 'Comic Neue', 'Comic Sans MS', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--text);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+figure,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.wrap {
+  margin-inline: clamp(10px, 1.6vw, 32px);
+}
+
+/* ---- Navigation and buttons ---------------------------------------------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-link {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 #000;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 #000;
+}
+
+.btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* ---- Hero ----------------------------------------------------------------- */
+
+.hero {
+  padding-block: 12px 24px;
+  text-align: center;
+}
+
+h1 {
+  margin-inline: auto;
+  font-size: clamp(34px, 4.2vw, 68px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+h1 em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+.sub {
+  max-width: 90ch;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.4vw, 21px);
+  text-wrap: pretty;
+}
+
+/* ---- The comic ------------------------------------------------------------ */
+
+.comic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #f4e6c8;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  container-type: inline-size;
+}
+
+.art {
+  aspect-ratio: 4 / 3;
+}
+
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  z-index: 2;
+  padding: 5px 14px 5px 12px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 0 0 8px 0;
+  font-family: var(--display);
+  font-size: clamp(16px, 3.6cqw, 24px);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.thought,
+.bubble,
+.msg {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 4px 0 rgba(20, 22, 31, 0.22);
+  font-family: var(--lettering);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.thought {
+  position: absolute;
+  top: 15%;
+  right: 5%;
+  max-width: 66%;
+  padding: 3cqw 4cqw;
+  border-radius: 999px;
+  font-size: clamp(14px, 3.4cqw, 21px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* the two trailing puffs of a thought balloon, heading down towards the thinker */
+.thought::before,
+.thought::after {
+  content: '';
+  position: absolute;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.thought::before {
+  width: 18px;
+  height: 18px;
+  left: 10%;
+  bottom: -20px;
+}
+
+.thought::after {
+  width: 10px;
+  height: 10px;
+  left: 5%;
+  bottom: -36px;
+}
+
+/* Two messages in the wall above the faces, two over the table below them. */
+.chat {
+  position: absolute;
+  inset: 13% 3% 2.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.msg {
+  max-width: 74%;
+  padding: 1.1cqw 2.4cqw;
+  font-size: clamp(11px, 2.95cqw, 19px);
+}
+
+.msg.me {
+  align-self: flex-start;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.msg.bot {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+}
+
+.msg:nth-child(3) {
+  margin-top: auto;
+}
+
+.bubble {
+  position: absolute;
+  padding: 1.1cqw 2.2cqw;
+  border-radius: 22px;
+  font-size: clamp(12px, 3.2cqw, 22px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  width: 15px;
+  height: 15px;
+  background: var(--paper);
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.say-boy {
+  top: 3%;
+  right: 3%;
+  max-width: 44%;
+}
+
+.say-boy::after {
+  right: 22%;
+}
+
+.say-bot {
+  top: 17%;
+  left: 3%;
+  max-width: 44%;
+}
+
+.say-bot::after {
+  left: 45%;
+}
+
+/* ---- Sections ------------------------------------------------------------- */
+
+.section {
+  padding-top: 104px;
+  scroll-margin-top: -60px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 62ch;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 18px;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.lead.after {
+  margin-top: 34px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.strip {
+  padding: 12px;
+  background: var(--paper);
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.strip h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  font-family: var(--lettering);
+  font-size: 20px;
+}
+
+.tag {
+  padding: 2px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.bad .tag {
+  background: var(--pink);
+}
+
+.good .tag {
+  background: var(--teal);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tiles img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+}
+
+.bad img {
+  filter: saturate(0.75);
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 22px 20px 24px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 7px 8px 0 var(--accent);
+  color: var(--ink);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.card p {
+  font-size: 15.5px;
+}
+
+.c-yellow {
+  --accent: var(--yellow);
+}
+
+.c-pink {
+  --accent: var(--pink);
+}
+
+.c-teal {
+  --accent: var(--teal);
+}
+
+.c-blue {
+  --accent: var(--blue);
+}
+
+/* ---- Get started ---------------------------------------------------------- */
+
+.start {
+  padding: clamp(28px, 5vw, 56px) clamp(18px, 5vw, 56px);
+  background: var(--bg2);
+  border: 3px solid var(--yellow);
+  border-radius: 16px;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 780px;
+  margin: 18px auto 0;
+  padding: 10px;
+  background: #0a0c15;
+  border: 2px solid var(--yellow);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.prompt code {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+  color: #e1e6ff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  min-height: 1.6em;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hint.done {
+  color: var(--teal);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  color: var(--muted);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  background: var(--yellow);
+  border-radius: 50%;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.needs {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.needs h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.needs ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.manual {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.manual a {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+/* ---- FAQ and footer ------------------------------------------------------- */
+
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  column-gap: 14px;
+}
+
+.faq h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+}
+
+details {
+  margin-top: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '+';
+  color: var(--yellow);
+  font-size: 22px;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: '–';
+}
+
+details p {
+  padding: 0 20px 18px;
+  color: var(--muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  margin-top: 96px;
+  padding-block: 28px 36px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer span {
+  color: var(--text);
+  font-weight: 900;
+}
+
+/* ---- Narrower screens ----------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .compare,
+  .faq {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One column. Dialogue that would cover faces moves below its artwork. */
+@media (max-width: 960px) {
+  .comic {
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+  }
+
+  .thought {
+    top: 17%;
+    right: 3%;
+    max-width: 66%;
+  }
+
+  .chat {
+    position: static;
+    gap: 8px;
+    padding: 12px 10px;
+    border-top: 3px solid var(--ink);
+  }
+
+  .msg {
+    max-width: 85%;
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+
+  .msg:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .p3 {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .p3 .art {
+    order: -1;
+    aspect-ratio: 3 / 2;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .bubble {
+    position: static;
+    max-width: 85%;
+    margin: 12px 10px 0;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+
+  .bubble::after {
+    display: none;
+  }
+
+  .say-boy {
+    align-self: flex-end;
+  }
+
+  .say-bot {
+    align-self: flex-start;
+  }
+}
+
+/* Phones. */
+@media (max-width: 760px) {
+  .nav-link {
+    display: none;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding-block: 14px 28px;
+  }
+
+  .section {
+    padding-top: 72px;
+    scroll-margin-top: -48px;
+  }
+
+  .tiles {
+    gap: 6px;
+  }
+
+  .tiles img {
+    border-width: 2px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .prompt {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition: none;
+  }
+}

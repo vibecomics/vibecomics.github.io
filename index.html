@@ -2,33 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Pre-this-change bookmarks and shares point here with a route in the hash
-      // (#comic=..., #settings, #nux). The app that understands those now lives
-      // at /app/, so forward immediately, before anything paints.
-      if (location.hash && location.hash !== '#') {
+      // Routes in the hash (#comic=..., #settings) belong to the app at app/. This page's own
+      // anchors stay here.
+      if (location.hash.length > 1 && !/^#(how|faq|start)$/.test(location.hash)) {
         location.replace('./app/' + location.hash);
       }
     </script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="apple-touch-icon" href="logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="GUBZmRr6TcJ-H3GU6fFYoszMKIuF9AD5imbLE4zMVqc" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0d6efd" />
+    <title>VibeComics: Make your own comic with AI</title>
     <meta
       name="description"
-      content="VibeComics directs an AI agent to write, draw and refine your comic page by page, reusing the same cast and style in every panel, so it's actually good: not one-shot AI slop."
+      content="Tell your AI agent a story and get a comic back, with the same hero and the same art style panel after panel. Change one thing and keep the rest."
     />
-    <meta property="og:title" content="VibeComics" />
+    <meta name="google-site-verification" content="GUBZmRr6TcJ-H3GU6fFYoszMKIuF9AD5imbLE4zMVqc" />
+    <meta name="theme-color" content="#10131f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://vibecomics.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VibeComics" />
+    <meta property="og:title" content="Make your own comic with AI" />
     <meta
       property="og:description"
-      content="Direct an AI agent to write, draw and refine your comic, page by page, until it's actually good."
+      content="Tell your AI agent a story and get a comic back. Change one thing and keep the rest."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="logo.png" />
-    <meta name="twitter:card" content="summary" />
-    <title>VibeComics: build a comic with an AI agent</title>
+    <meta property="og:url" content="https://vibecomics.github.io/" />
+    <meta property="og:image" content="https://vibecomics.github.io/home/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Bangers&family=Comic+Neue:wght@700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="home/home.css" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2EW4F03KTW"></script>
     <script>
@@ -37,6 +46,7 @@
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
+
       gtag('config', 'G-2EW4F03KTW');
     </script>
     <script>
@@ -54,245 +64,293 @@
         caches.delete('comic-builder:' + location.origin + '/');
       }
     </script>
-    <style>
-      /* Hand-matched to Bootstrap 5.3's own default and [data-bs-theme=dark] tokens (the same
-         ones the app at /app/ uses), so the two feel like one product, not a marketing skin
-         bolted onto an app: page bg is Bootstrap's --bs-tertiary-bg, the card is --bs-body-bg,
-         and "Copy" is a plain btn-primary blue, exactly like the app's own buttons. */
-      :root {
-        --page-bg: #f8f9fa;
-        --card-bg: #fff;
-        --text: #212529;
-        --muted: rgba(33, 37, 41, 0.75);
-        --border: #dee2e6;
-        --primary: #0d6efd;
-        --primary-hover: #0b5ed7;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --page-bg: #2b3035;
-          --card-bg: #212529;
-          --text: #dee2e6;
-          --muted: rgba(222, 226, 230, 0.75);
-          --border: #495057;
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--page-bg);
-        color: var(--text);
-        font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        display: flex;
-        justify-content: center;
-      }
-
-      main {
-        width: 100%;
-        max-width: 760px;
-        padding: clamp(3rem, 10vh, 7rem) 1.5rem;
-        text-align: center;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        margin-bottom: 2.5rem;
-      }
-
-      .brand img {
-        width: 32px;
-        height: 32px;
-      }
-
-      .brand span {
-        font-size: 1.1rem;
-        font-weight: 600;
-      }
-
-      h1 {
-        font-size: clamp(1.75rem, 4.5vw, 2.4rem);
-        font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-        margin: 0 0 1rem;
-      }
-
-      .subhead {
-        font-size: 1.15rem;
-        font-weight: 300;
-        line-height: 1.55;
-        color: var(--muted);
-        margin: 0 auto 2.5rem;
-        max-width: 34rem;
-      }
-
-      .cta {
-        margin-bottom: 3rem;
-      }
-
-      #copy {
-        padding: 0.75rem 1.75rem;
-        border: 1px solid var(--primary);
-        border-radius: 0.5rem;
-        background: var(--primary);
-        color: #fff;
-        font-weight: 500;
-        font-size: 1.05rem;
-        cursor: pointer;
-      }
-
-      #copy:hover {
-        background: var(--primary-hover);
-        border-color: var(--primary-hover);
-      }
-
-      .prompt-box {
-        max-width: 30rem;
-        margin: 1rem auto 0;
-        padding: 0.75rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: 0.5rem;
-        background: var(--card-bg);
-        text-align: left;
-        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-        font-size: 0.85rem;
-        line-height: 1.5;
-        color: var(--text);
-        word-break: break-all;
-        cursor: text;
-      }
-
-      .prompt-box:focus-visible {
-        outline: 2px solid var(--primary);
-        outline-offset: 1px;
-      }
-
-      .steps {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        max-width: 34rem;
-        margin: 0 auto 3rem;
-        padding: 0;
-        list-style: none;
-        text-align: left;
-      }
-
-      .steps li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.75rem;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: var(--muted);
-      }
-
-      .steps li::before {
-        content: attr(data-step);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.5rem;
-        height: 1.5rem;
-        flex-shrink: 0;
-        margin-top: 0.1rem;
-        border-radius: 50%;
-        background: var(--border);
-        color: var(--text);
-        font-size: 0.75rem;
-        font-weight: 600;
-        font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
-      }
-
-      .open-app {
-        display: inline-block;
-        font-size: 0.9rem;
-        color: var(--muted);
-        text-decoration: none;
-      }
-
-      .open-app:hover {
-        color: var(--primary);
-        text-decoration: underline;
-      }
-    </style>
   </head>
   <body>
-    <main>
-      <div class="brand">
-        <img src="logo.png" alt="" />
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="40" height="40" />
         <span>VibeComics</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="btn btn-yellow" href="app/">Open app</a>
       </div>
+    </nav>
 
-      <h1>Build a comic with an AI agent, and actually make it good.</h1>
-      <p class="subhead">
-        VibeComics keeps your agent using the same characters, scenes and style across every panel,
-        so you refine the art instead of rerolling it. Not one-shot AI slop.
-      </p>
+    <main>
+      <header class="hero wrap">
+        <h1>Make your own comic <em>with AI.</em></h1>
+        <p class="sub">
+          Tell an AI agent what happens. VibeComics saves your characters and art style, so your
+          hero stays recognisable from page to page. You just say what to change.
+        </p>
+        <div class="prompt">
+          <code data-prompt
+            >Read https://vibecomics.github.io/llms.txt and follow it to build me a comic.</code
+          >
+          <button type="button" class="btn btn-blue" data-copy>Copy prompt</button>
+        </div>
+        <p class="hint" data-status role="status">
+          Paste it into Claude Code, Codex or another AI agent that can run commands.
+        </p>
+      </header>
 
-      <div class="cta">
-        <button id="copy" type="button">Copy the starter prompt</button>
-        <div class="prompt-box" id="prompt" tabindex="0" aria-label="Starter prompt"></div>
-      </div>
+      <section class="comic wrap" aria-label="How VibeComics works, told as a comic">
+        <figure class="panel p1">
+          <div class="art">
+            <img
+              src="home/idea.webp"
+              srcset="home/idea-800.webp 800w, home/idea.webp 1600w"
+              sizes="(max-width: 960px) 100vw, 33vw"
+              width="1600"
+              height="1207"
+              fetchpriority="high"
+              alt="A curly-haired boy in a yellow jacket sits on a rooftop bench at sunset, chin on hand, thinking."
+            />
+          </div>
+          <p class="caption">1. You have a story</p>
+          <p class="thought">
+            A kid. A demon. A rooftop at sunset.<br />
+            If only I could draw it&hellip;
+          </p>
+        </figure>
 
-      <ol class="steps">
-        <li data-step="1">
-          Paste it into Claude, ChatGPT, Gemini, or any AI agent that can run commands.
-        </li>
-        <li data-step="2">
-          It asks what your comic is about, and where to keep it: your Google Drive, or storage of
-          your own.
-        </li>
-        <li data-step="3">Watch it write, draw and refine the comic, page by page.</li>
-      </ol>
+        <figure class="panel p2">
+          <div class="art">
+            <img
+              src="home/chat.webp"
+              srcset="home/chat-800.webp 800w, home/chat.webp 1600w"
+              sizes="(max-width: 960px) 100vw, 33vw"
+              width="1600"
+              height="1207"
+              alt="The boy sits at a table covered in sketches, across from a friendly robot whose head is the VibeComics logo."
+            />
+          </div>
+          <p class="caption">2. You tell your agent</p>
+          <div class="chat">
+            <p class="msg me">Can you make my story into a comic?</p>
+            <p class="msg bot">Love to. Who&rsquo;s the hero?</p>
+            <p class="msg me">A kid with curly hair, a yellow jacket and a red backpack.</p>
+            <p class="msg bot">Got him. Here&rsquo;s the page plan. Look right?</p>
+          </div>
+        </figure>
 
-      <a class="open-app" href="app/">Already building one? Open the app →</a>
+        <figure class="panel p3">
+          <div class="art">
+            <img
+              src="home/comic.webp"
+              srcset="home/comic-800.webp 800w, home/comic.webp 1600w"
+              sizes="(max-width: 960px) 100vw, 33vw"
+              width="1600"
+              height="1067"
+              loading="lazy"
+              alt="The robot paints at an easel while the delighted boy holds up a comic cover starring the same curly-haired hero."
+            />
+          </div>
+          <p class="caption">3. You get your comic</p>
+          <p class="bubble say-boy">That&rsquo;s him! Now make it night.</p>
+          <p class="bubble say-bot">On it. He stays just as he is.</p>
+        </figure>
+      </section>
+
+      <section class="section wrap" aria-labelledby="same-title">
+        <h2 id="same-title">Why not just ask a chatbot?</h2>
+        <p class="lead">
+          Ask for one picture at a time and your hero keeps turning into someone else. VibeComics
+          saves who they are, and hands that to the image generator every single time.
+        </p>
+        <div class="compare">
+          <div class="strip bad">
+            <h3><span class="tag">One-off prompts</span> Who is this guy?</h3>
+            <div class="tiles">
+              <img
+                src="home/other-1.webp"
+                width="600"
+                height="435"
+                loading="lazy"
+                alt="A blond boy in a yellow jacket climbing a rock."
+              />
+              <img
+                src="home/other-2.webp"
+                width="600"
+                height="454"
+                loading="lazy"
+                alt="A girl with a ponytail in a yellow jacket jumping."
+              />
+              <img
+                src="home/other-3.webp"
+                width="600"
+                height="435"
+                loading="lazy"
+                alt="A grey-bearded man in a yellow jacket running."
+              />
+            </div>
+          </div>
+          <div class="strip good">
+            <h3><span class="tag">With VibeComics</span> That&rsquo;s our hero.</h3>
+            <div class="tiles">
+              <img
+                src="home/hero-1.webp"
+                width="600"
+                height="450"
+                loading="lazy"
+                alt="The curly-haired hero thinking on a rooftop."
+              />
+              <img
+                src="home/hero-2.webp"
+                width="600"
+                height="450"
+                loading="lazy"
+                alt="The same hero sitting at a table."
+              />
+              <img
+                src="home/hero-3.webp"
+                width="600"
+                height="450"
+                loading="lazy"
+                alt="The same hero leaping on his comic cover."
+              />
+            </div>
+          </div>
+        </div>
+        <p class="note">Illustrative artwork. Results depend on the image generator you use.</p>
+      </section>
+
+      <section class="section wrap" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">A real comic you can edit, not a pile of pictures</h2>
+        <ul class="cards">
+          <li class="card c-yellow">
+            <h3>Your cast is saved</h3>
+            <p>
+              Each character, prop and place gets its own description and reference art. Every panel
+              that features them starts from it.
+            </p>
+          </li>
+          <li class="card c-pink">
+            <h3>One style, whole book</h3>
+            <p>
+              Set the look once: watercolour, inky noir, bright cartoon. It goes into every image
+              prompt in your comic.
+            </p>
+          </li>
+          <li class="card c-teal">
+            <h3>Change one thing</h3>
+            <p>
+              Panels are built in layers. Redraw the sky or give your hero a new pose without
+              redrawing the rest of the page.
+            </p>
+          </li>
+          <li class="card c-blue">
+            <h3>Words stay editable</h3>
+            <p>
+              Dialogue sits in real speech bubbles on top of the art. Fix a typo or move a bubble in
+              seconds.
+            </p>
+          </li>
+        </ul>
+        <p class="lead after">
+          Prefer to do it yourself? Open the same comic in your browser to watch the agent work,
+          drag panels, edit bubbles, or build the whole thing by hand.
+        </p>
+      </section>
+
+      <section class="section wrap" id="start" aria-labelledby="start-title">
+        <div class="start">
+          <h2 id="start-title">Your first page starts with one message</h2>
+          <p class="lead">Copy this and paste it into your AI agent:</p>
+          <div class="prompt">
+            <code data-prompt
+              >Read https://vibecomics.github.io/llms.txt and follow it to build me a comic.</code
+            >
+            <button type="button" class="btn btn-blue" data-copy>Copy prompt</button>
+          </div>
+          <p class="hint" data-status role="status"></p>
+          <ol class="steps">
+            <li>
+              <strong>Pick where to keep it.</strong> The agent walks you through connecting Google
+              Drive or your own S3-compatible storage.
+            </li>
+            <li>
+              <strong>Tell your story.</strong> A sentence or ten pages. It asks about whatever is
+              missing and shows you the plan before drawing.
+            </li>
+            <li>
+              <strong>Review and tweak.</strong> Look through your pages and say what to change.
+            </li>
+          </ol>
+          <div class="needs">
+            <h3>What you need</h3>
+            <ul>
+              <li>An AI agent that can run commands, such as Claude Code or Codex (Node.js 20+)</li>
+              <li>Google Drive, or an S3-compatible bucket</li>
+              <li>
+                An image generator: one your agent can already use, or an image service you connect
+              </li>
+            </ul>
+          </div>
+          <p class="manual">
+            No agent? <a href="app/">Open the app</a> and build your comic by hand.
+          </p>
+        </div>
+      </section>
+
+      <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions, answered</h2>
+        <details>
+          <summary>Do I need to know how to draw?</summary>
+          <p>
+            No. You describe the story and say what to change. The image generator does the art.
+          </p>
+        </details>
+        <details>
+          <summary>How do my characters stay the same?</summary>
+          <p>
+            Each one is saved with a written description and reference images. VibeComics builds
+            every image prompt from those, so nobody has to describe your hero from memory. AI art
+            can still miss now and then, and when it does you redraw just that piece.
+          </p>
+        </details>
+        <details>
+          <summary>Which AI agents work?</summary>
+          <p>
+            Any agent that can read a web page and run commands on a computer with Node.js 20 or
+            newer, such as Claude Code or Codex. A chat window that can&rsquo;t run commands
+            won&rsquo;t be able to build the comic for you.
+          </p>
+        </details>
+        <details>
+          <summary>Does VibeComics generate the images?</summary>
+          <p>
+            It organises the work and writes the prompts. The pictures come from the image generator
+            you choose, and any cost or limit it has applies.
+          </p>
+        </details>
+        <details>
+          <summary>Where is my comic stored?</summary>
+          <p>
+            In your Google Drive or your own S3-compatible bucket. VibeComics has no server or
+            database of its own. With Google Drive, it can only see files and folders it created.
+          </p>
+        </details>
+        <details>
+          <summary>Do I have to save?</summary>
+          <p>
+            The app saves your changes every minute, and the agent&rsquo;s commands save as they go.
+          </p>
+        </details>
+      </section>
     </main>
-    <script>
-      var guide = new URL('llms.txt', document.baseURI).href;
-      var promptText = 'Read ' + guide + ' and build me a comic.';
-      var promptBox = document.getElementById('prompt');
-      promptBox.textContent = promptText;
 
-      function selectPromptBox() {
-        var range = document.createRange();
-        range.selectNodeContents(promptBox);
-        var selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
+    <footer class="footer wrap">
+      <span>VibeComics</span>
+      <a href="app/">Open app</a>
+      <a href="llms.txt">Guide for AI agents</a>
+      <a href="https://github.com/vibecomics/app">GitHub</a>
+      <a href="pages/privacy.html">Privacy</a>
+      <a href="pages/tos.html">Terms</a>
+    </footer>
 
-      promptBox.addEventListener('click', selectPromptBox);
-      promptBox.addEventListener('focus', selectPromptBox);
-
-      document.getElementById('copy').addEventListener('click', function () {
-        var btn = this;
-        var reset = function () {
-          btn.textContent = 'Copy the starter prompt';
-        };
-        navigator.clipboard
-          .writeText(promptText)
-          .then(function () {
-            btn.textContent = 'Copied!';
-            setTimeout(reset, 1500);
-          })
-          .catch(function () {
-            selectPromptBox();
-            document.execCommand('copy');
-            window.getSelection().removeAllRanges();
-            btn.textContent = 'Copied!';
-            setTimeout(reset, 1500);
-          });
-      });
-    </script>
+    <script src="home/home.js"></script>
   </body>
 </html>
