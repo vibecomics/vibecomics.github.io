@@ -866,10 +866,15 @@ _inside_ the story world, is at the end of this section.
 
 ## 13. Review, check, and fix at the source
 
-Review every page before you call the comic done. To review a page,
-fetch its panels' images to files and look at them (the media download
-function, section 10); reading back prompts and structure alone does not
-show you a broken image.
+Review every page before you call the comic done. To review a page, look
+at it as the reader will: the CLI's `render` command writes each panel,
+then each whole page, to PNG files, with layers and bubbles composited as
+the app's preview draws them (`node vibecomics.mjs help render` has the
+options, including how to render a single page). It needs Chrome or
+Chromium on your machine. Without one, fetch the panels' images to files
+and look at them (the media download function, section 10), and tell the
+human you could not see the composed pages. Reading back prompts and
+structure alone does not show you a broken image.
 
 What to look at, per page:
 
@@ -916,6 +921,12 @@ new reference art, and for a lasting change add a new variation or a
 new entry, so earlier pages still match their own references.
 
 ## 14. Report to the human
+
+If the human wants the finished comic as files (or a PDF), run `render`
+(section 13) once the whole book is ready. The full-page files
+(`page-000.png`, `page-001.png`, ...; the `-panel-` files are single
+panels) are what to stitch into a PDF, in name order. Each records the
+comic's physical page size. `render` makes images only, not the PDF.
 
 When the comic, or an agreed part of it, is done, tell the human:
 
